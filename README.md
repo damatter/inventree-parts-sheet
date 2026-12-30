@@ -224,7 +224,7 @@ undo.
 ```sh
 pip install -e . Django~=5.2 djangorestframework django-money pytest ruff build
 git clone https://github.com/damatter/inventree-customer-pricing.git ../customer-pricing
-git -C ../customer-pricing checkout 4fb8551178668cffc54e7dda8cfde39cf880083a
+git -C ../customer-pricing checkout 6f28fdf9a5930b5703c30895cc5142ebcc0dabb0
 pytest -q
 ruff check src tests
 python -m build
