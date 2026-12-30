@@ -3,7 +3,7 @@
 A familiar editable sheet for the entire native InvenTree catalogue, with automatic
 internal numbers, customer pricing, compact pictures and optional opening stock.
 
-## Install or update to 0.4.0
+## Install or update to 0.4.1
 
 Supported host: **InvenTree 1.3.2–1.8.x**, validated on the official **1.3.5** and **1.8.0** images.
 Customer Pricing integration targets `damatter/inventree-customer-pricing` **0.7.0**.
@@ -11,7 +11,7 @@ Customer Pricing integration targets `damatter/inventree-customer-pricing` **0.7
 In the InvenTree plugin installer:
 
 - Package name: `inventree-parts-sheet`
-- Source URL: `git+https://github.com/damatter/inventree-parts-sheet.git@0.4.0`
+- Source URL: `git+https://github.com/damatter/inventree-parts-sheet.git@0.4.1`
 - Version: leave blank
 
 Enable **Parts Sheet**, **App integration**, **URL integration** and **User interface
@@ -25,6 +25,11 @@ docker compose restart inventree-server inventree-worker
 Use your actual Compose service names. Update one plugin at a time. Hard-refresh
 the browser after upgrading. Open `/plugin/parts-sheet/`, use the Parts Sheet
 search command, or add its dashboard tile. Browser assets are served directly.
+
+### New in 0.4.1
+
+- On a phone, swipe the sheet sideways to reach every column. The row buttons used to
+  cover them; they are now at the end of the row.
 
 ### New in 0.4.0
 
