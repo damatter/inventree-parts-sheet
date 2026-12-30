@@ -14,7 +14,7 @@ class PartsSheetPlugin(AppMixin, UrlsMixin, UserInterfaceMixin, InvenTreePlugin)
     WEBSITE = "https://github.com/damatter/inventree-parts-sheet"
     LICENSE = "MIT"
     MIN_VERSION = "1.3.2"
-    MAX_VERSION = "1.3.99"
+    MAX_VERSION = "1.8.99"
 
     def setup_urls(self):
         from django.urls import path

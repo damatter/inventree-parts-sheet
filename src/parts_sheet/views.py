@@ -125,7 +125,7 @@ def filtered_parts(values, user=None):
 
 def bootstrap(user):
     from company.models import Company
-    from plugin.registry import registry
+    from plugin import registry
     from users.permissions import check_user_permission
 
     from .website import configured

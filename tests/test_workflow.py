@@ -317,7 +317,7 @@ def test_page_and_asset_routes(client):
 
 
 def test_disabled_pricing_does_not_break_catalogue(client):
-    from plugin.registry import registry
+    from plugin import registry
 
     registry.active = False
     assert client.get("/plugin/parts-sheet/api/bootstrap/").json()["pricing"]["installed"] is False

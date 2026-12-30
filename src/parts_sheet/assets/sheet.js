@@ -1068,7 +1068,9 @@ async function confirmImport() {
     await load();
   } catch (e) {
     $("importmessage").textContent = e.message;
-    importKey = null;
+    // Without a clear answer the import may have worked. Keep the key, so a retry
+    // repeats the same request instead of adding the parts twice.
+    if (e.status && e.status < 500) importKey = null;
   } finally {
     $("confirmimport").disabled = false;
   }
@@ -1253,6 +1255,12 @@ $("sheet").addEventListener("paste", (event) => {
         const v = value.trim().toLowerCase();
         if (!["true", "false", "1", "0", "yes", "no"].includes(v)) return;
         input.checked = ["true", "1", "yes"].includes(v);
+      } else if (input.tagName === "SELECT") {
+        // Lists hold ids, so match the pasted name. An unknown one changes nothing.
+        const wanted = value.trim().toLowerCase();
+        const match = [...input.options].find((o) => o.textContent.trim().toLowerCase() === wanted);
+        if (!match) return;
+        input.value = match.value;
       } else {
         input.value = value;
       }

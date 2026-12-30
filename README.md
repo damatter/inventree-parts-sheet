@@ -3,15 +3,15 @@
 A familiar editable sheet for the entire native InvenTree catalogue, with automatic
 internal numbers, customer pricing, compact pictures and optional opening stock.
 
-## Install or update to 0.3.0
+## Install or update to 0.4.0
 
-Supported host: **InvenTree 1.3.2–1.3.x**, validated on the official **1.3.5** image.
-Customer Pricing integration targets `damatter/inventree-customer-pricing` **0.6.1**.
+Supported host: **InvenTree 1.3.2–1.8.x**, validated on the official **1.3.5** and **1.8.0** images.
+Customer Pricing integration targets `damatter/inventree-customer-pricing` **0.7.0**.
 
 In the InvenTree plugin installer:
 
 - Package name: `inventree-parts-sheet`
-- Source URL: `git+https://github.com/damatter/inventree-parts-sheet.git@0.3.0`
+- Source URL: `git+https://github.com/damatter/inventree-parts-sheet.git@0.4.0`
 - Version: leave blank
 
 Enable **Parts Sheet**, **App integration**, **URL integration** and **User interface
@@ -25,6 +25,12 @@ docker compose restart inventree-server inventree-worker
 Use your actual Compose service names. Update one plugin at a time. Hard-refresh
 the browser after upgrading. Open `/plugin/parts-sheet/`, use the Parts Sheet
 search command, or add its dashboard tile. Browser assets are served directly.
+
+### New in 0.4.0
+
+- Runs on InvenTree 1.8 as well as 1.3.
+- Pasting a category by name picks that category. It used to clear the field.
+- Retrying an import after a dropped connection no longer risks a second import.
 
 ## The fields match your catalogue
 
@@ -224,8 +230,8 @@ ruff check src tests
 python -m build
 ```
 
-Tests exercise the actual Customer Pricing 0.6.1 code against a minimal Django
-host contract. The separate official InvenTree 1.3.5 container job checks native
+Tests exercise the actual Customer Pricing 0.7.0 code against a minimal Django
+host contract. The separate official InvenTree 1.3.5 and 1.8.0 container jobs check native
 parts, stock, assigned barcode lookup/history, pricing synchronization, migrations
 and HTTP routes, image upload, deletion and latest-number reuse. Browser checks
 cover the dashboard rendering contract, column controls, full-path location

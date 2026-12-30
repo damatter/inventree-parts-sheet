@@ -11,10 +11,15 @@ from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import Client
 from django.test.client import encode_multipart
 from inventree_customer_pricing.models import CustomerPriceList, PartPricingPolicy
-from part.models import Part, PartSellPriceBreak
+from part.models import Part
 from PIL import Image
-from plugin.registry import registry
+from plugin import registry
 from stock.models import StockItem, StockLocation
+
+try:
+    from pricing.models import PartSellPriceBreak
+except ImportError:  # InvenTree before 1.7.0
+    from part.models import PartSellPriceBreak
 
 from parts_sheet.customers import create_customer
 from parts_sheet.models import NumberSeries
@@ -49,7 +54,13 @@ assert edit_parts(user, payload)["rows"][0]["id"] == created["id"]
 part = Part.objects.get(pk=created["id"])
 stock = StockItem.objects.get(part=part)
 assert stock.barcode_data == "OEM-SMOKE-42" and stock.quantity == 5 and stock.location == location
-assert stock.barcode_hash and stock.tracking_info.exists()
+assert stock.barcode_hash
+try:
+    from audit.models import AuditLogEntry
+except ImportError:  # InvenTree before 1.7.0
+    assert stock.tracking_info.exists()
+else:
+    assert AuditLogEntry.objects.filter(object_id=stock.pk, event_type=1).exists()
 assert StockItem.lookup_barcode(stock.barcode_hash).pk == stock.pk
 state = price_state(part, customer.pk, 1)
 edit_parts(
@@ -157,5 +168,5 @@ assert deleted["deleted"] == replacement["id"]
 part.refresh_from_db()
 assert part.IPN == "1008930", "Existing part number shifted"
 print(
-    "Native InvenTree 1.3.5 creation, numbering, pricing synchronization, routes and migration smoke passed."
+    "Native InvenTree creation, numbering, pricing synchronization, routes and migration smoke passed."
 )
