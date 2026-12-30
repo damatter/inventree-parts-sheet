@@ -545,3 +545,17 @@ a:focus-visible {
     grid-template-columns: 1fr;
   }
 }
+@media (max-width: 640px) {
+  /* On a phone the fixed buttons covered every column but the first. */
+  #sheet .rowactions {
+    position: static;
+  }
+  #sheet th:last-child {
+    right: auto;
+  }
+  td:first-child,
+  th:first-child {
+    min-width: 110px;
+    max-width: 130px;
+  }
+}

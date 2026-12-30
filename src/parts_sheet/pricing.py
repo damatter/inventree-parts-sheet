@@ -8,7 +8,7 @@ from django.db import transaction
 
 
 def capabilities(user):
-    from plugin.registry import registry
+    from plugin import registry
     from users.permissions import check_user_role
 
     installed = registry.get_plugin("customer-pricing", active=True) is not None

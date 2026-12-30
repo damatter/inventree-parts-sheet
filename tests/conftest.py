@@ -25,7 +25,7 @@ def database():
 @pytest.fixture(autouse=True)
 def clean_db(database):
     from django.core.management import call_command
-    from plugin.registry import registry
+    from plugin import registry
 
     from parts_sheet.models import NumberSeries
 

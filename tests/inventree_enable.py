@@ -4,9 +4,9 @@ from common.models import InvenTreeSetting
 from django.conf import settings
 from django.core.management import call_command
 from django.utils.text import slugify
+from plugin import registry
 from plugin.helpers import get_entrypoints
 from plugin.models import PluginConfig
-from plugin.registry import registry
 
 print(
     "Plugin runtime:",
